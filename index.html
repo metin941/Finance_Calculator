@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance & Bonus Suite</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        siemensDark: '#08141d',
+                        siemensCard: '#102432',
+                        siemensBorder: '#1e3a4c',
+                        siemensTeal: '#00b49d',
+                        siemensHover: '#00cfb4'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex flex-col antialiased transition-colors duration-300 selection:bg-teal-500 selection:text-slate-950">
+    <!-- Top Navigation Header -->
+    <header class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20">📊</div>
+                <div>
+                    <h1 class="text-base font-bold text-slate-900 dark:text-white tracking-wide">Financial & Bonus Suite</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Integrated budget and incentive calculator</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <!-- Navigation Tabs -->
+                <nav class="flex space-x-1 bg-slate-100 dark:bg-slate-900 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-inner">
+                    <button onclick="switchTab('budget')" id="tab-btn-budget" class="px-5 py-2 rounded-lg font-medium text-xs transition-all bg-blue-600 text-white shadow-md shadow-blue-600/30">Budget & Savings</button>
+                    <button onclick="switchTab('bonus')" id="tab-btn-bonus" class="px-5 py-2 rounded-lg font-medium text-xs transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Bonus Calculator 🔒</button>
+                </nav>
+                <!-- Day/Night Theme Toggle Button -->
+                <button onclick="toggleTheme()" id="theme-toggle-btn" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-yellow-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all shadow-sm" title="Toggle Day/Night Theme">
+                    <span id="theme-icon" class="text-sm">🌞</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-6 py-8 flex-grow w-full">
+        <!-- ==================== TAB 1: FAMILY BUDGET ==================== -->
+        <section id="tab-budget" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Column: Inputs & Quick Calculator (5 cols) -->
+            <div class="lg:col-span-5 bg-white dark:bg-slate-950/60 backdrop-blur-xl p-6 rounded-2xl border border-slate-200 dark:border-slate-800/80 shadow-xl transition-colors duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Monthly Financial Inputs</h2>
+                        <span class="text-[10px] bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold px-2.5 py-1 rounded-full border border-blue-500/20">Live Sync</span>
+                    </div>
+                    
+                    <div class="space-y-2.5" id="budget-inputs">
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-900/50"><span class="text-xs text-slate-600 dark:text-slate-300">Primary Salary (€):</span><input type="number" id="b_sal1" value="1500" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 w-28 text-right text-xs focus:outline-none focus:border-blue-500 text-slate-800 dark:text-slate-200 transition-all" oninput="calculateBudget()"></div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-900/50"><span class="text-xs text-slate-600 dark:text-slate-300">Partner Works? (y/n):</span><input type="text" id="b_has_partner" value="y" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 w-28 text-center text-xs focus:outline-none focus:border-blue-500 text-slate-800 dark:text-slate-200 transition-all" oninput="calculateBudget()"></div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-900/50"><span class="text-xs text-slate-600 dark:text-slate-300">Partner Salary (€):</span><input type="number" id="b_sal2" value="800" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 w-28 text-right text-xs focus:outline-none focus:border-blue-500 text-slate-800 dark:text-slate-200 transition-all" oninput="calculateBudget()"></div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-900/50"><span class="text-xs text-slate-600 dark:text-slate-300">Mortgage / Rent (€):</span><input type="number" id="b_mortgage" value="270" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 w-28 text-right text-xs focus:outline-none focus:border-blue-500 text-slate-800 dark:text-slate-200 transition-all" oninput="calculateBudget()"></div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-900/50"><span class="text-xs text-slate-600 dark:text-slate-300">Electricity (€):</span><input type="number" id="b_elec" value="70" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 w-28 text-right text-xs focus:outline-none focus:border-blue-500 text-slate-800 dark:text-slate-200 transition-all" oninput="calculateBudget()"></div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-900/50"><span class="text-xs text-slate-600 dark:text-slate-300">Water (€):</span><input type="number" id="b_water" value="30" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 w-28 text-right text-xs focus:outline-none focus:border-blue-500 text-slate-800 dark:text-slate-200 transition-all" oninput="calculateBudget()"></div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-900/50"><span class="text-xs text-slate-600 dark:text-slate-300">Phone & Internet (€):</span><input type="number" id="b_phone" value="45" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 w-28 text-right text-xs focus:outline-none focus:border-blue-500 text-slate-800 dark:text-slate-200 transition-all" oninput="calculateBudget()"></div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-900/50"><span class="text-xs text-slate-600 dark:text-slate-300">Food & Supermarket (€):</span><input type="number" id="b_food" value="450" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 w-28 text-right text-xs focus:outline-none focus:border-blue-500 text-slate-800 dark:text-slate-200 transition-all" oninput="calculateBudget()"></div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-900/50"><span class="text-xs text-slate-600 dark:text-slate-300">Other Expenses (€):</span><input type="number" id="b_other" value="150" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 w-28 text-right text-xs focus:outline-none focus:border-blue-500 text-slate-800 dark:text-slate-200 transition-all" oninput="calculateBudget()"></div>
+                        <div class="flex justify-between items-center py-1"><span class="text-xs text-slate-600 dark:text-slate-300">Expected Inflation (%):</span><input type="number" id="b_inflation" value="3.0" step="0.1" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 w-28 text-right text-xs focus:outline-none focus:border-blue-500 text-slate-800 dark:text-slate-200 transition-all" oninput="calculateBudget()"></div>
+                    </div>
+                </div>
+                <!-- Quick Math Widget -->
+                <div class="mt-6 bg-slate-50 dark:bg-slate-900/80 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Quick Math Widget</span>
+                    <div class="flex mt-2.5 gap-2">
+                        <input type="text" id="quick_expr" placeholder="e.g. 500 + 200 * 2" class="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 flex-grow text-xs focus:outline-none focus:border-blue-500 text-slate-800 dark:text-slate-200" onkeydown="if(event.key==='Enter') runQuickCalc()">
+                        <button onclick="runQuickCalc()" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition-all shadow-md shadow-blue-600/30">=</button>
+                    </div>
+                    <div id="quick_res" class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-mono">Result: -</div>
+                </div>
+            </div>
+            <!-- Right Column: Full Analysis Report (7 cols) -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-950/60 backdrop-blur-xl p-6 rounded-2xl border border-slate-200 dark:border-slate-800/80 shadow-xl transition-colors duration-300 flex flex-col h-full">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-4">Full Analysis & Savings Report</h2>
+                <pre id="budget_report" class="bg-slate-900 text-slate-200 p-5 rounded-xl font-mono text-xs overflow-y-auto leading-relaxed border border-slate-800 shadow-inner h-[620px]"></pre>
+            </div>
+        </section>
+        <!-- ==================== TAB 2: BONUS CALCULATOR (PROTECTED) ==================== -->
+        <section id="tab-bonus" class="hidden">
+            <!-- Password Lock Screen -->
+            <div id="bonus-lock" class="max-w-md mx-auto bg-white dark:bg-siemensDark p-8 rounded-3xl border border-slate-200 dark:border-siemensBorder shadow-2xl text-center mt-16 backdrop-blur-2xl transition-colors duration-300">
+                <div class="w-16 h-16 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 border border-teal-500/20 shadow-inner">🔒</div>
+                <h2 class="text-xl font-bold text-slate-800 dark:text-white mb-1">Restricted Access</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Enter password to view FY Bonus Calculator.</p>
+                <input type="password" id="bonus-pwd" placeholder="Enter password" class="w-full bg-slate-50 dark:bg-siemensCard border border-slate-200 dark:border-siemensBorder rounded-xl px-4 py-3 text-slate-800 dark:text-white text-center mb-4 focus:outline-none focus:border-teal-500 dark:focus:border-siemensTeal transition-all text-sm tracking-widest placeholder:tracking-normal" onkeydown="if(event.key==='Enter') checkPassword()">
+                <button onclick="checkPassword()" class="w-full bg-teal-600 hover:bg-teal-500 dark:bg-siemensTeal dark:hover:bg-siemensHover text-white dark:text-slate-950 font-bold py-3 rounded-xl transition-all shadow-lg shadow-teal-500/20 text-sm">Unlock Calculator</button>
+                <p id="pwd-error" class="text-rose-500 dark:text-rose-400 text-xs mt-3 hidden font-medium">Incorrect password. Please try again.</p>
+            </div>
+            <!-- Actual Bonus Calculator (Hidden until unlocked) -->
+            <div id="bonus-content" class="hidden max-w-2xl mx-auto bg-white dark:bg-siemensDark text-slate-800 dark:text-white p-8 rounded-3xl border border-slate-200 dark:border-siemensBorder shadow-2xl backdrop-blur-2xl transition-colors duration-300">
+                <div class="flex justify-between items-start mb-6 pb-4 border-b border-slate-200 dark:border-siemensBorder">
+                    <div>
+                        <h2 class="text-xl font-bold text-teal-600 dark:text-teal-400">Siemens FY 2026 Bonus Calculator</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Multi-period TAF calculation with Gross & Net breakdown (Bulgaria taxation).</p>
+                    </div>
+                    <button onclick="lockBonus()" class="text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-300 px-3.5 py-2 rounded-xl border border-rose-500/20 transition-all font-medium flex items-center gap-1.5">Lock 🔒</button>
+                </div>
+                <!-- Target & Tax Section -->
+                <div class="bg-slate-50 dark:bg-siemensCard p-5 rounded-2xl border border-slate-200 dark:border-siemensBorder mb-6 space-y-3.5 shadow-md">
+                    <h3 class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Target Incentive & Tax</h3>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-700 dark:text-slate-300">Period 1 Target (EUR):</span>
+                        <div class="flex gap-2.5 items-center">
+                            <input type="number" id="t1" value="2332.57" class="bg-white dark:bg-slate-950 border border-slate-200 dark:border-siemensBorder rounded-xl px-3 py-1.5 w-28 text-right text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-500 dark:focus:border-teal-400 transition-all" oninput="calculateBonus()">
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Months:</span>
+                            <input type="number" id="m1" value="3" class="bg-white dark:bg-slate-950 border border-slate-200 dark:border-siemensBorder rounded-xl px-2.5 py-1.5 w-14 text-center text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-500 dark:focus:border-teal-400 transition-all" oninput="calculateBonus()">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-700 dark:text-slate-300">Period 2 Target (EUR):</span>
+                        <div class="flex gap-2.5 items-center">
+                            <input type="number" id="t2" value="2519.21" class="bg-white dark:bg-slate-950 border border-slate-200 dark:border-siemensBorder rounded-xl px-3 py-1.5 w-28 text-right text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-500 dark:focus:border-teal-400 transition-all" oninput="calculateBonus()">
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Months:</span>
+                            <input type="number" id="m2" value="9" class="bg-white dark:bg-slate-950 border border-slate-200 dark:border-siemensBorder rounded-xl px-2.5 py-1.5 w-14 text-center text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-500 dark:focus:border-teal-400 transition-all" oninput="calculateBonus()">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-siemensBorder/60">
+                        <span class="text-xs text-slate-700 dark:text-slate-300">Est. Employee Deductions (%):</span>
+                        <input type="number" id="tax_rate" value="22.4" step="0.1" class="bg-white dark:bg-slate-950 border border-slate-200 dark:border-siemensBorder rounded-xl px-3 py-1.5 w-28 text-right text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-500 dark:focus:border-teal-400 transition-all" oninput="calculateBonus()">
+                    </div>
+                </div>
+                <!-- Sliders Section -->
+                <div class="bg-slate-50 dark:bg-siemensCard p-5 rounded-2xl border border-slate-200 dark:border-siemensBorder mb-6 space-y-5 shadow-md">
+                    <h3 class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Unit Performance Achievement (%)</h3>
+                    
+                    <div>
+                        <div class="flex justify-between text-xs mb-2">
+                            <span class="text-slate-700 dark:text-slate-300">EPS pre PPA <span class="text-slate-400 dark:text-slate-500">(Weight: 33.34%)</span></span>
+                            <span id="eps_val" class="font-bold text-teal-600 dark:text-teal-400 font-mono">124.40%</span>
+                        </div>
+                        <input type="range" id="eps_slider" min="0" max="200" step="0.1" value="124.4" class="w-full accent-teal-600 dark:accent-teal-400 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-950 rounded-lg" oninput="updateSlider('eps')">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-2">
+                            <span class="text-slate-700 dark:text-slate-300">ROCE adj. <span class="text-slate-400 dark:text-slate-500">(Weight: 33.33%)</span></span>
+                            <span id="roce_val" class="font-bold text-teal-600 dark:text-teal-400 font-mono">100.00%</span>
+                        </div>
+                        <input type="range" id="roce_slider" min="0" max="200" step="0.1" value="100.0" class="w-full accent-teal-600 dark:accent-teal-400 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-950 rounded-lg" oninput="updateSlider('roce')">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-2">
+                            <span class="text-slate-700 dark:text-slate-300">Cash Conversion Rate <span class="text-slate-400 dark:text-slate-500">(Weight: 33.33%)</span></span>
+                            <span id="ccr_val" class="font-bold text-teal-600 dark:text-teal-400 font-mono">100.00%</span>
+                        </div>
+                        <input type="range" id="ccr_slider" min="0" max="200" step="0.1" value="100.0" class="w-full accent-teal-600 dark:accent-teal-400 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-950 rounded-lg" oninput="updateSlider('ccr')">
+                    </div>
+                </div>
+                <!-- Results Section -->
+                <div class="bg-slate-50 dark:bg-siemensCard p-6 rounded-2xl border border-teal-500/30 mb-6 space-y-3.5 shadow-lg bg-gradient-to-b from-slate-50 to-teal-50/20 dark:from-siemensCard dark:to-slate-900/50">
+                    <h3 class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider mb-2">Payout Results (Gross & Net)</h3>
+                    <div class="flex justify-between text-xs"><span class="text-slate-500 dark:text-slate-400">Prop. Annual Base Target:</span><span id="res_base" class="font-bold font-mono">EUR 2,472.55</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-slate-500 dark:text-slate-400">Overall Achievement:</span><span id="res_ach" class="font-bold font-mono">100.00%</span></div>
+                    <div class="flex justify-between text-sm pt-3 border-t border-slate-200 dark:border-siemensBorder"><span class="font-semibold text-slate-700 dark:text-slate-300">Estimated Gross Payout:</span><span id="res_gross" class="font-bold text-base font-mono">EUR 2,472.55</span></div>
+                    <div class="flex justify-between text-base pt-3 border-t border-slate-200 dark:border-siemensBorder"><span class="font-bold text-teal-600 dark:text-teal-400">Estimated Net Payout (Ликвидност):</span><span id="res_net" class="font-bold text-xl text-teal-600 dark:text-teal-400 font-mono">EUR 1,918.70</span></div>
+                </div>
+                <!-- Presets -->
+                <div>
+                    <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2.5">Quick Scenarios</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setPreset(100,100,100)" class="bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs px-3.5 py-2 rounded-xl border border-slate-200 dark:border-siemensBorder text-slate-700 dark:text-slate-300 transition-all font-medium shadow-sm">100% Target</button>
+                        <button onclick="setPreset(124.4,100,100)" class="bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs px-3.5 py-2 rounded-xl border border-slate-200 dark:border-siemensBorder text-slate-700 dark:text-slate-300 transition-all font-medium shadow-sm">Est. FY26 (~115%)</button>
+                        <button onclick="setPreset(135,120,120)" class="bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs px-3.5 py-2 rounded-xl border border-slate-200 dark:border-siemensBorder text-slate-700 dark:text-slate-300 transition-all font-medium shadow-sm">Strong Year (~135%)</button>
+                        <button onclick="setPreset(151.23,151.23,151.23)" class="bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs px-3.5 py-2 rounded-xl border border-slate-200 dark:border-siemensBorder text-slate-700 dark:text-slate-300 transition-all font-medium shadow-sm">Previous Year (~151%)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="text-center py-6 text-xs text-slate-400 dark:text-slate-500 border-t border-slate-200 dark:border-slate-800/60 mt-auto transition-colors duration-300 flex flex-col sm:flex-row justify-center items-center gap-2">
+        <span>Meetin H. // CloudFlare // 2027 &copy; All Rights Reserved</span>
+        <span class="hidden sm:inline">•</span>
+        <a href="https://metinqa.dev" target="_blank" class="text-blue-500 dark:text-teal-400 hover:underline font-medium">.</a>
+    </footer>
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- THEME MANAGEMENT (DAY/NIGHT) ---
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById('theme-icon');
+            
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                iconEl.innerText = '🌙';
+            } else {
+                htmlEl.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                iconEl.innerText = '🌞';
+            }
+        }
+        // Initialize theme on load based on localStorage or default to dark
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById('theme-icon');
+            
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+                if (iconEl) iconEl.innerText = '🌙';
+            } else {
+                htmlEl.classList.add('dark');
+                if (iconEl) iconEl.innerText = '🌞';
+            }
+        })();
+        // --- TAB MANAGEMENT ---
+        function switchTab(tab) {
+            const budgetSec = document.getElementById('tab-budget');
+            const bonusSec = document.getElementById('tab-bonus');
+            const budgetBtn = document.getElementById('tab-btn-budget');
+            const bonusBtn = document.getElementById('tab-btn-bonus');
+            if (tab === 'budget') {
+                budgetSec.classList.remove('hidden');
+                bonusSec.classList.add('hidden');
+                budgetBtn.className = "px-5 py-2 rounded-lg font-medium text-xs transition-all bg-blue-600 text-white shadow-md shadow-blue-600/30";
+                bonusBtn.className = "px-5 py-2 rounded-lg font-medium text-xs transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+            } else {
+                budgetSec.classList.add('hidden');
+                bonusSec.classList.remove('hidden');
+                budgetBtn.className = "px-5 py-2 rounded-lg font-medium text-xs transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+                bonusBtn.className = "px-5 py-2 rounded-lg font-medium text-xs transition-all bg-teal-600 text-white shadow-md shadow-teal-600/30";
+            }
+        }
+        // --- PASSWORD PROTECTION ---
+        const BONUS_PASSWORD = "mercedes190"; // <-- Change password here if desired
+        function checkPassword() {
+            const pwd = document.getElementById('bonus-pwd').value;
+            const err = document.getElementById('pwd-error');
+            if (pwd === BONUS_PASSWORD) {
+                document.getElementById('bonus-lock').classList.add('hidden');
+                document.getElementById('bonus-content').classList.remove('hidden');
+                err.classList.add('hidden');
+                calculateBonus();
+            } else {
+                err.classList.remove('hidden');
+            }
+        }
+        function lockBonus() {
+            document.getElementById('bonus-content').classList.add('hidden');
+            document.getElementById('bonus-lock').classList.remove('hidden');
+            document.getElementById('bonus-pwd').value = '';
+        }
+        // --- FAMILY BUDGET LOGIC ---
+        function calculateBudget() {
+            try {
+                const sal1 = parseFloat(document.getElementById('b_sal1').value) || 0;
+                const hasPartner = document.getElementById('b_has_partner').value.trim().toLowerCase();
+                const sal2 = hasPartner === 'y' ? (parseFloat(document.getElementById('b_sal2').value) || 0) : 0;
+                
+                const mortgage = parseFloat(document.getElementById('b_mortgage').value) || 0;
+                const elec = parseFloat(document.getElementById('b_elec').value) || 0;
+                const water = parseFloat(document.getElementById('b_water').value) || 0;
+                const phone = parseFloat(document.getElementById('b_phone').value) || 0;
+                const food = parseFloat(document.getElementById('b_food').value) || 0;
+                const other = parseFloat(document.getElementById('b_other').value) || 0;
+                const inflation = parseFloat(document.getElementById('b_inflation').value) || 3.0;
+                const totalIncome = sal1 + sal2;
+                const totalExpenses = mortgage + elec + water + phone + food + other;
+                const remaining = totalIncome - totalExpenses;
+                const s10 = totalIncome * 0.10;
+                const s15 = totalIncome * 0.15;
+                const s20 = totalIncome * 0.20;
+                const annualSavings15 = s15 * 12;
+                const loss1yr = annualSavings15 * (inflation / 100);
+                let report = [];
+                report.push("==========================================");
+                report.push("       BUDGET & SAVINGS REPORT     ");
+                report.push("==========================================");
+                report.push(` Total Monthly Income:     ${totalIncome.toFixed(2).padStart(8)} €`);
+                report.push(` Total Expenses & Bills:   ${totalExpenses.toFixed(2).padStart(8)} €`);
+                report.push("------------------------------------------");
+                report.push(` Balance Before Savings:   ${remaining.toFixed(2).padStart(8)} €`);
+                report.push("==========================================");
+                report.push("\n RECOMMENDED MONTHLY SAVINGS:");
+                report.push(` • Conservative (10%):     ${s10.toFixed(2).padStart(8)} €`);
+                report.push(` • Recommended (15%):      ${s15.toFixed(2).padStart(8)} €`);
+                report.push(` • Ambitious (20%):        ${s20.toFixed(2).padStart(8)} €`);
+                report.push("==========================================");
+                report.push(" EXPERT FINANCIAL ADVICE:");
+                if (remaining <= 0) {
+                    report.push(" ⚠️ WARNING: Expenses exceed total income!");
+                } else if (remaining >= s15) {
+                    let pct = (remaining / totalIncome) * 100;
+                    report.push(` ✅ Excellent! You have ${remaining.toFixed(2)} € (${pct.toFixed(1)}%) left.`);
+                    report.push(" You can safely save 15-20% monthly.");
+                } else if (remaining >= s10) {
+                    report.push(` ⚠️ Balance is ${remaining.toFixed(2)} €. We recommend 10%.`);
+                } else {
+                    report.push(" ⚠️ Limited surplus. Start with 5%.");
+                }
+                report.push("==========================================");
+                report.push(` INFLATION & CAPITAL PROTECTION (${inflation}%):`);
+                report.push("==========================================");
+                report.push(` • Annual Cash Savings (15%): ${annualSavings15.toFixed(2)} €`);
+                report.push(` • 1-Yr Inflation Loss in Cash: -${loss1yr.toFixed(2)} €`);
+                report.push("------------------------------------------");
+                report.push(" 💡 INVESTMENT ADVICE:");
+                report.push(" Cash & fiat currency lose value over time!");
+                report.push(" 1. PHYSICAL GOLD: Strongest hedge against inflation.");
+                report.push(" 2. ETF FUNDS (e.g., S&P 500): Best for long-term growth.");
+                report.push(" 3. GOVERNMENT BONDS: Low-risk stability.");
+                report.push("==========================================");
+                document.getElementById('budget_report').innerText = report.join('\n');
+            } catch (e) {
+                console.error(e);
+            }
+        }
+        function runQuickCalc() {
+            const expr = document.getElementById('quick_expr').value.trim();
+            const resLbl = document.getElementById('quick_res');
+            if (!expr) return;
+            try {
+                if (!/^[0-9+\-*/().\s]+$/.test(expr)) throw new Error();
+                const result = eval(expr);
+                resLbl.innerText = `Result: ${result}`;
+                resLbl.className = "text-xs text-emerald-500 dark:text-emerald-400 mt-2 font-mono font-bold";
+            } catch {
+                resLbl.innerText = "⚠️ Invalid mathematical expression!";
+                resLbl.className = "text-xs text-rose-500 dark:text-rose-400 mt-2 font-mono font-bold";
+            }
+        }
+        // --- BONUS CALCULATOR LOGIC ---
+        function updateSlider(name) {
+            const val = document.getElementById(`${name}_slider`).value;
+            document.getElementById(`${name}_val`).innerText = `${parseFloat(val).toFixed(2)}%`;
+            calculateBonus();
+        }
+        function setPreset(eps, roce, ccr) {
+            document.getElementById('eps_slider').value = eps;
+            document.getElementById('roce_slider').value = roce;
+            document.getElementById('ccr_slider').value = ccr;
+            
+            document.getElementById('eps_val').innerText = `${eps.toFixed(2)}%`;
+            document.getElementById('roce_val').innerText = `${roce.toFixed(2)}%`;
+            document.getElementById('ccr_val').innerText = `${ccr.toFixed(2)}%`;
+            calculateBonus();
+        }
+        function calculateBonus() {
+            try {
+                const t1 = parseFloat(document.getElementById('t1').value) || 0;
+                const m1 = parseFloat(document.getElementById('m1').value) || 0;
+                const t2 = parseFloat(document.getElementById('t2').value) || 0;
+                const m2 = parseFloat(document.getElementById('m2').value) || 0;
+                const taxRate = (parseFloat(document.getElementById('tax_rate').value) || 22.4) / 100;
+                const base1 = t1 * (m1 / 12.0);
+                const base2 = t2 * (m2 / 12.0);
+                const totalBase = base1 + base2;
+                const epsAch = parseFloat(document.getElementById('eps_slider').value);
+                const roceAch = parseFloat(document.getElementById('roce_slider').value);
+                const ccrAch = parseFloat(document.getElementById('ccr_slider').value);
+                const overall = (epsAch * 0.3334) + (roceAch * 0.3333) + (ccrAch * 0.3333);
+                const payout1 = base1 * (overall / 100.0);
+                const payout2 = base2 * (overall / 100.0);
+                const totalGross = payout1 + payout2;
+                const totalNet = totalGross * (1.0 - taxRate);
+                document.getElementById('res_base').innerText = `EUR ${totalBase.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                document.getElementById('res_ach').innerText = `${overall.toFixed(2)}%`;
+                document.getElementById('res_gross').innerText = `EUR ${totalGross.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                document.getElementById('res_net').innerText = `EUR ${totalNet.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            } catch (e) {
+                console.error(e);
+            }
+        }
+        // Run initial calculations on load
+        window.onload = function() {
+            calculateBudget();
+            calculateBonus();
+        };
+    </script>
+</body>
+</html>
